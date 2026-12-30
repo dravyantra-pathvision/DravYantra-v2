@@ -35,6 +35,9 @@ jobs:
 
       - name: Build dashboard
         working-directory: pathvision
+        env:
+          VITE_API_URL: https://dravyantra-v2.onrender.com/api
+          VITE_WS_URL: wss://dravyantra-v2.onrender.com
         run: npm run build
 
       - name: Setup Pages

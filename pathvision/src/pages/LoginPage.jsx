@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
-const BACKEND = 'http://localhost:3001/api';
+const BACKEND = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 const LoginPage = ({ onLogin }) => {
   const [email, setEmail] = useState('admin@dravyantra.com');
@@ -13,7 +13,7 @@ const LoginPage = ({ onLogin }) => {
 
   // Check backend health on mount
   React.useEffect(() => {
-    fetch(`${BACKEND}/health`, { signal: AbortSignal.timeout(3000) })
+    fetch(`${BACKEND}/health`, { signal: AbortSignal.timeout(15000) })
       .then(r => r.json())
       .then(d => setBackendOk(d.status === 'ok'))
       .catch(() => setBackendOk(false));
